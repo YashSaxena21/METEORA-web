@@ -174,6 +174,16 @@
     .dataset-table-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .demo-note { color: var(--text-2); font-size: .9rem; margin-top: 1rem; }
     @media (max-width: 650px) { .demo-columns { grid-template-columns: minmax(0, 1fr); } }
+
+    #contract-demo a { color: var(--accent); text-underline-offset: 0.16em; }
+    .cuad-budget { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem .75rem; margin: 0 0 1rem; }
+    .cuad-budget select { font: inherit; color: var(--text); background: var(--bg-2); border: 1px solid var(--border-mid); border-radius: 4px; padding: .1rem .4rem; }
+    .cuad-budget select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .cuad-budget span { color: var(--text-2); font-size: .85rem; }
+    .cuad-picks { margin-top: .35rem; }
+    .cuad-gold { margin: 1rem 0 0; }
+    #contract-demo details p, #contract-demo details ul { margin-top: .6rem; }
+    #contract-demo details ul { margin-left: 1.2rem; }
 </style>
 </head>
 <body>
@@ -184,7 +194,7 @@
     <li><a href="#problem">Problem</a></li>
     <li><a href="#method">Method</a></li>
     <li><a href="#results">Results</a></li>
-    <li><a href="#demo">Demo</a></li>
+    <li><a href="#contract-demo">Demo</a></li>
     <li><a href="#code">Quick start</a></li>
     <li><a href="#authors">Authors</a></li>
     <li><a href="https://arxiv.org/abs/2505.16014">Paper</a></li>
@@ -205,7 +215,7 @@
   </p>
 
   <div class="hero-actions">
-    <a class="btn btn-primary" href="#demo">Try the demo</a>
+    <a class="btn btn-primary" href="#contract-demo">Try it on a real contract</a>
     <a class="btn btn-ghost" href="https://github.com/YashSaxena21/METEORA">
       <svg viewBox="0 0 24 24"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-1.92c-3.14.68-3.8-1.35-3.8-1.35-.52-1.3-1.26-1.65-1.26-1.65-1.02-.7.08-.69.08-.69 1.14.08 1.74 1.18 1.74 1.18 1 .1.61 2.66 2.98 1.9.1-.74.4-1.24.72-1.52-2.5-.29-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.17-3.02-.12-.28-.51-1.43.11-2.98 0 0 .96-.3 3.13 1.16A10.9 10.9 0 0 1 12 6.8c.97 0 1.94.13 2.85.39 2.17-1.47 3.12-1.16 3.12-1.16.63 1.55.24 2.7.12 2.98.73.79 1.16 1.79 1.16 3.02 0 4.32-2.63 5.27-5.14 5.55.41.36.77 1.06.77 2.13v3.16c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 .75Z"/></svg>
       GitHub
@@ -273,6 +283,58 @@
     </ol>
   </details>
   <p class="demo-note">Synthetic example. The browser displays results from <code>meteora-rag==0.1.0</code>; changing k shows more of the same fixed ranking. The rationale was supplied by hand. No rationale model, verifier, or answer generator is used. This illustrates selection, not benchmark performance. <a href="#code">Reproduce in Python.</a></p>
+</section>
+
+<hr class="divider">
+
+<!-- REAL CONTRACT DEMO -->
+<section id="contract-demo">
+  <span class="section-label">Real contract example · CUAD v1 test split</span>
+  <h2>Find the assignment clause in a filed agreement.</h2>
+  <p class="section-lead">Compare a fixed passage budget with METEORA on the Freeze Tag sponsorship agreement. Both methods see the same 42 passages and use the same MiniLM encoder.</p>
+  <div class="demo-question">
+    <p><strong>Question:</strong> Is consent or notice required to assign the agreement to a third party?</p>
+    <p><strong>Supplied rationale:</strong> Look for limits on assigning or transferring the agreement, including prior written consent, approval, notice, or exceptions.</p>
+  </div>
+  <div class="cuad-budget">
+    <label for="cuad-k">Fixed top-k passage budget</label>
+    <select id="cuad-k">
+      <option value="1">1</option>
+      <option value="2">2</option>
+      <option value="3" selected>3</option>
+      <option value="5">5</option>
+      <option value="10">10</option>
+      <option value="20">20</option>
+      <option value="42">42</option>
+    </select>
+    <span>Set k to 1 for a matched-budget comparison.</span>
+  </div>
+  <div class="demo-columns">
+    <article class="problem-card">
+      <h3>Fixed top-k by query similarity</h3>
+      <p class="demo-status" id="cuad-fixed-summary" role="status">3 passages · 300 words · 1 of 1 annotated clauses found</p>
+      <p class="cuad-picks" id="cuad-fixed-passages">In rank order: #20, #22, #23</p>
+    </article>
+    <article class="problem-card">
+      <h3>METEORA adaptive selection</h3>
+      <p class="demo-status" id="cuad-meteora-summary">1 passage · 100 words · 1 of 1 annotated clauses found</p>
+      <p class="cuad-picks" id="cuad-meteora-passages">In rank order: #20</p>
+    </article>
+  </div>
+  <div class="demo-question cuad-gold">
+    <p><strong>CUAD annotation, passage #20:</strong> <q>This Agreement may not be assigned by either Party without the prior written consent of the other Party.</q></p>
+  </div>
+  <p class="demo-note"><strong>What this case shows:</strong> METEORA chose one passage without a preset k. Fixed top‑1 also finds the clause using the same 100 words. This is a worked example, not evidence of a performance gain.</p>
+  <details class="demo-details">
+    <summary>How to reproduce this comparison</summary>
+    <p>The agreement is split in document order into nonoverlapping 100-word passages (the last can be shorter). Fixed top-k uses cosine similarity to the question. METEORA uses a hand-written rationale with the same quantized MiniLM encoder; generation, verification, and neighbor expansion are off. An annotated clause counts as found only if its full span is in the selection. Word counts refer to the full selected passages, not the excerpt above.</p>
+    <p>Tested on Python 3.12 and x86-64 Linux. The script verifies pinned downloads and prints the rankings and annotation offsets. The browser displays the recorded output; it does not download the model.</p>
+    <ul>
+      <li><a href="examples/cuad_demo.py" download>Download the reproduction script</a></li>
+      <li><a href="examples/cuad-result.json" download>Download the recorded output (JSON)</a></li>
+    </ul>
+  </details>
+  <p class="demo-note">Source: <a href="https://github.com/The-Atticus-Project/cuad">The Atticus Project, CUAD v1</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>); <a href="https://www.sec.gov/Archives/edgar/data/1485074/000147793218001737/frzt_ex101.htm">Freeze Tag, Inc., SEC Exhibit 10.1</a>. Passage splits and question wording are adapted for this example.</p>
 </section>
 
 <hr class="divider">
@@ -622,7 +684,22 @@ print("METEORA:", [ids[i] for i in trace.indices])</code></pre>
   </div>
 </footer>
 
+<script type="application/json" id="cuad-result">{"case_id":"FreezeTagInc_20180411_8-K_EX-10.1_11139603_EX-10.1_Sponsorship Agreement__Anti-Assignment","dataset_revision":"67faa0e6023b04fcaae6cc09497ab00e5d63a2a2","model_revision":"1110a243fdf4706b3f48f1d95db1a4f5529b4d41","query":"Is consent or notice required to assign the agreement to a third party?","rationale":"Look for limits on assigning or transferring the agreement, including prior written consent, approval, notice, or exceptions.","words_per_passage":100,"candidate_count":42,"gold_span":{"start":12707,"end":12811,"text":"This Agreement may not be assigned by either Party without the prior written consent of the other Party.","passage":20},"fixed_rank_of_gold":1,"fixed_order":[20,22,23,24,14,16,21,13,3,4,19,37,7,10,41,27,8,11,12,1,2,38,5,15,26,9,17,18,28,25,40,39,6,29,36,34,32,31,33,35,30,42],"meteora_order":[20],"word_counts":{"1":100,"2":100,"3":100,"4":100,"5":100,"6":100,"7":100,"8":100,"9":100,"10":100,"11":100,"12":100,"13":100,"14":100,"15":100,"16":100,"17":100,"18":100,"19":100,"20":100,"21":100,"22":100,"23":100,"24":100,"25":100,"26":100,"27":100,"28":100,"29":100,"30":100,"31":100,"32":100,"33":100,"34":100,"35":100,"36":100,"37":100,"38":100,"39":100,"40":100,"41":100,"42":2}}</script>
 <script>
+  const cuadData = JSON.parse(document.getElementById('cuad-result').textContent);
+  const cuadK = document.getElementById('cuad-k');
+  cuadK.addEventListener('change', () => {
+    const ids = cuadData.fixed_order.slice(0, Number(cuadK.value));
+    const total = ids.reduce((sum, id) => sum + cuadData.word_counts[id], 0);
+    const found = Number(ids.includes(cuadData.gold_span.passage));
+    document.getElementById('cuad-fixed-summary').textContent =
+      ids.length + (ids.length === 1 ? ' passage' : ' passages') + ' · ' + total +
+      ' words · ' + found + ' of 1 annotated clauses found';
+    const shown = ids.slice(0, 5).map(id => '#' + id).join(', ');
+    document.getElementById('cuad-fixed-passages').textContent =
+      'In rank order: ' + shown + (ids.length > 5 ? ' (+' + (ids.length - 5) + ' more)' : '');
+  });
+
   const demoPassages = [
     ['The agreement uses the term vendor to mean the company named on the order form.', false],
     ['The vendor may transfer invoices to another company for payment processing.', false],
