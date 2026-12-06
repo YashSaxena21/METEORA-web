@@ -152,7 +152,21 @@
       .results-numbers { grid-template-columns: repeat(2, 1fr); }
       .links-grid { grid-template-columns: 1fr; }
     }
-  </style>
+  
+    #demo a, #code a:not(.btn) { color: var(--accent); text-underline-offset: 0.16em; }
+    .demo-question { border: 1px solid var(--border-mid); background: var(--bg-1); border-radius: 6px; padding: 1rem 1.25rem; margin: 0 0 1rem; }
+    .demo-question p + p { margin-top: .4rem; }
+    .demo-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .demo-columns select { font: inherit; color: var(--text); background: var(--bg-2); border: 1px solid var(--border-mid); border-radius: 4px; margin-left: .5rem; padding: .1rem .3rem; }
+    .demo-columns .demo-status { margin-top: .75rem; }
+    .demo-columns ol, .demo-details ol { margin: .6rem 0 .8rem 1.4rem; }
+    .demo-columns li + li, .demo-details li + li { margin-top: .35rem; }
+    .demo-columns mark { background: #143a30; color: #adf5d1; padding: 0 .15em; }
+    .demo-details { margin-top: .9rem; }
+    .demo-details summary { cursor: pointer; }
+    .demo-note { color: var(--text-2); font-size: .9rem; margin-top: 1rem; }
+    @media (max-width: 650px) { .demo-columns { grid-template-columns: minmax(0, 1fr); } }
+</style>
 </head>
 <body>
 
@@ -162,7 +176,8 @@
     <li><a href="#problem">Problem</a></li>
     <li><a href="#method">Method</a></li>
     <li><a href="#results">Results</a></li>
-    <li><a href="#code">Code</a></li>
+    <li><a href="#demo">Demo</a></li>
+    <li><a href="#code">Quick start</a></li>
     <li><a href="#authors">Authors</a></li>
     <li><a href="https://arxiv.org/abs/2505.16014">Paper</a></li>
   </ul>
@@ -178,16 +193,18 @@
   <h1 class="hero-title">Ranking-free evidence<br>selection for <em>sensitive-domain</em> RAG.</h1>
 
   <p class="abstract">
-    Traditional RAG pipelines rely on similarity-based re-ranking with arbitrary top-k cutoffs: opaque, rigid, and vulnerable to adversarial content. METEORA replaces the re-ranking step entirely: a preference-tuned LLM generates query-conditioned rationales that guide evidence selection, explain every decision, and power a verifier that filters poisoned or misleading chunks before they reach the generator.
+    See why a passage was selected before your RAG pipeline sends it to the answer model. METEORA replaces a conventional fixed top-k re-ranker with rationale-guided selection and an adaptive cutoff. You can supply rationales yourself or generate them with a model, and optionally verify selected passages.
   </p>
 
   <div class="hero-actions">
-    <a class="btn btn-primary" href="https://github.com/YashSaxena21/METEORA">
+    <a class="btn btn-primary" href="#demo">Try the demo</a>
+    <a class="btn btn-ghost" href="https://github.com/YashSaxena21/METEORA">
       <svg viewBox="0 0 24 24"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-1.92c-3.14.68-3.8-1.35-3.8-1.35-.52-1.3-1.26-1.65-1.26-1.65-1.02-.7.08-.69.08-.69 1.14.08 1.74 1.18 1.74 1.18 1 .1.61 2.66 2.98 1.9.1-.74.4-1.24.72-1.52-2.5-.29-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.17-3.02-.12-.28-.51-1.43.11-2.98 0 0 .96-.3 3.13 1.16A10.9 10.9 0 0 1 12 6.8c.97 0 1.94.13 2.85.39 2.17-1.47 3.12-1.16 3.12-1.16.63 1.55.24 2.7.12 2.98.73.79 1.16 1.79 1.16 3.02 0 4.32-2.63 5.27-5.14 5.55.41.36.77 1.06.77 2.13v3.16c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 .75Z"/></svg>
       GitHub
     </a>
     <a class="btn btn-ghost" href="https://arxiv.org/abs/2505.16014">Paper</a>
     <a class="btn btn-ghost" href="#code">Quick start</a>
+    <a class="btn btn-ghost" href="https://pypi.org/project/meteora-rag/">PyPI</a>
   </div>
 
   <div class="stats-row">
@@ -205,6 +222,50 @@
     </div>
   </div>
 </div>
+
+<hr class="divider">
+
+<!-- DEMO -->
+<section id="demo">
+  <span class="section-label">Interactive example</span>
+  <h2>Which passages reach your generator?</h2>
+  <p class="section-lead">Compare direct query similarity with rationale-guided selection. Both methods receive the same five passages and use the same word-hashing encoder.</p>
+  <div class="demo-question">
+    <p><strong>Question:</strong> Can the vendor transfer the agreement to another company?</p>
+    <p><strong>Supplied rationale:</strong> Look for assignment clauses requiring prior written consent.</p>
+  </div>
+  <div class="demo-columns">
+    <div class="problem-card">
+      <h3>Fixed top-k</h3>
+      <label for="demo-k">Number of passages to keep</label>
+      <select id="demo-k">
+        <option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>
+      </select>
+      <p id="demo-context" class="demo-status" role="status">2 passages kept. The assignment clause is missing.</p>
+      <ol id="demo-fixed">
+        <li>The agreement uses the term vendor to mean the company named on the order form.</li>
+        <li>The vendor may transfer invoices to another company for payment processing.</li>
+      </ol>
+    </div>
+    <div class="problem-card">
+      <h3>METEORA</h3>
+      <p class="demo-status">1 passage kept. The assignment clause is included.</p>
+      <ol><li><mark>Neither party may assign this contract without prior written consent.</mark></li></ol>
+      <p>The supplied rationale matched the assignment clause. METEORA selected it without a preset passage count.</p>
+    </div>
+  </div>
+  <details class="demo-details">
+    <summary>Show all five candidate passages</summary>
+    <ol>
+      <li>Neither party may assign this contract without prior written consent.</li>
+      <li>The vendor may transfer invoices to another company for payment processing.</li>
+      <li>The agreement uses the term vendor to mean the company named on the order form.</li>
+      <li>All notices must be sent to the addresses listed in the order form.</li>
+      <li>Either party may terminate this contract for material breach.</li>
+    </ol>
+  </details>
+  <p class="demo-note">Synthetic example. The browser displays results from <code>meteora-rag==0.1.0</code>; changing k shows more of the same fixed ranking. The rationale was supplied by hand. No rationale model, verifier, or answer generator is used. This illustrates selection, not benchmark performance. <a href="#code">Reproduce in Python.</a></p>
+</section>
 
 <hr class="divider">
 
@@ -378,78 +439,58 @@
 <!-- CODE -->
 <section id="code">
   <span class="section-label">Quick start</span>
-  <h2>Drop-in replacement for your reranker.</h2>
-  <p class="section-lead">
-    Install from the GitHub repository, then swap <code style="font-size:0.9em; color:var(--accent); font-family:var(--mono);">MeteoraReranker</code> in wherever you call your existing re-ranker. DPO fine-tuning adapts the rationale generator to any domain using existing QA annotations.
-  </p>
-
+  <h2>Run METEORA on your passages.</h2>
+  <p class="section-lead">Install from <a href="https://pypi.org/project/meteora-rag/">PyPI</a>, then reproduce the demo with no model downloads or API keys. METEORA takes existing retrieved passages as input and returns evidence for your own answer generator.</p>
   <div class="code-tabs">
     <div class="code-tabs-header">
-      <button class="tab-btn active" data-tab="install">Install</button>
-      <button class="tab-btn" data-tab="replace">Replace reranker</button>
-      <button class="tab-btn" data-tab="dpo">DPO training</button>
+      <button type="button" class="tab-btn active" data-tab="install">Install</button>
+      <button type="button" class="tab-btn" data-tab="demo-python">Reproduce demo</button>
+      <button type="button" class="tab-btn" data-tab="model">Model-backed setup</button>
     </div>
-
     <div class="code-panel active" id="tab-install">
       <div class="code-header">
-        <span>colab / terminal</span>
-        <button class="copy-btn" data-copy="tab-install">Copy</button>
+        <span>terminal</span>
+        <button type="button" class="copy-btn" data-copy="tab-install">Copy</button>
       </div>
-      <pre><code><span class="kw">import</span> os, sys, shutil, subprocess, importlib
-
-os.chdir(<span class="str">"/content"</span>)
-shutil.rmtree(<span class="str">"/content/METEORA"</span>, ignore_errors=<span class="kw">True</span>)
-subprocess.<span class="fn">run</span>([<span class="str">"git"</span>, <span class="str">"clone"</span>, <span class="str">"https://github.com/YashSaxena21/METEORA.git"</span>, <span class="str">"/content/METEORA"</span>], check=<span class="kw">True</span>)
-os.chdir(<span class="str">"/content/METEORA"</span>)
-subprocess.<span class="fn">run</span>([sys.executable, <span class="str">"-m"</span>, <span class="str">"pip"</span>, <span class="str">"install"</span>, <span class="str">"-q"</span>, <span class="str">"/content/METEORA[hf]"</span>], check=<span class="kw">True</span>)
-
-<span class="kw">from</span> meteora <span class="kw">import</span> HFRationaleGenerator, MeteoraReranker</code></pre>
+      <pre><code># Package and CLI are called meteora-rag; Python imports use meteora_rag.
+python -m pip install meteora-rag</code></pre>
     </div>
-
-    <div class="code-panel" id="tab-replace">
+    <div class="code-panel" id="tab-demo-python">
       <div class="code-header">
         <span>python</span>
-        <button class="copy-btn" data-copy="tab-replace">Copy</button>
+        <button type="button" class="copy-btn" data-copy="tab-demo-python">Copy</button>
       </div>
-      <pre><code><span class="kw">from</span> meteora <span class="kw">import</span> HFRationaleGenerator, MeteoraReranker
+      <pre><code>"""Compare fixed top-k with METEORA on the same candidate passages."""
+from meteora_rag import HashingEncoder, MeteoraReranker
 
-rationale_generator = <span class="fn">HFRationaleGenerator</span>(
-    model_name,
-    sample_shots=sample_shots,
-    domain=<span class="str">"commercial contracts"</span>,
-    num_rationales=<span class="kw">4</span>,
-    max_new_tokens=<span class="kw">256</span>,
-    torch_dtype=<span class="str">"float16"</span>,
-    device_map=<span class="str">"auto"</span>,
-)
+QUERY = "Can the vendor transfer the agreement to another company?"
+DOCUMENTS = {
+    "assignment": "Neither party may assign this contract without prior written consent.",
+    "payments": "The vendor may transfer invoices to another company for payment processing.",
+    "definitions": "The agreement uses the term vendor to mean the company named on the order form.",
+    "notice": "All notices must be sent to the addresses listed in the order form.",
+    "termination": "Either party may terminate this contract for material breach.",
+}
+RATIONALES = ["Look for assignment clauses requiring prior written consent."]
 
-reranker = <span class="fn">MeteoraReranker</span>(encoder, rationale_generator=rationale_generator)
-
-<span class="cmt"># Returns only evidence that survives rationale-guided selection + verification</span>
-selected_docs = reranker.<span class="fn">filter</span>(query, candidate_documents)</code></pre>
+encoder = HashingEncoder()
+ids = list(DOCUMENTS)
+scores = encoder.encode(list(DOCUMENTS.values())) @ encoder.encode([QUERY])[0]
+fixed_order = sorted(range(len(ids)), key=lambda i: (-scores[i], i))
+reranker = MeteoraReranker(encoder)
+trace = reranker.trace(QUERY, list(DOCUMENTS.values()), rationales=RATIONALES, verify=False)
+print("Fixed top-2:", [ids[i] for i in fixed_order[:2]])
+print("METEORA:", [ids[i] for i in trace.indices])</code></pre>
     </div>
-
-    <div class="code-panel" id="tab-dpo">
+    <div class="code-panel" id="tab-model">
       <div class="code-header">
-        <span>cli</span>
-        <button class="copy-btn" data-copy="tab-dpo">Copy</button>
+        <span>terminal</span>
+        <button type="button" class="copy-btn" data-copy="tab-model">Copy</button>
       </div>
-      <pre><code><span class="cmt"># Build preference pairs from existing QA annotations, no manual labeling</span>
-meteora dpo-prepare \
-  --input data/preference_examples.json \
-  --sample-shots sample_shots.json \
-  --output-dir data/dpo \
-  --domain <span class="str">"commercial contracts"</span>
-
-<span class="cmt"># Fine-tune the rationale generator for your domain</span>
-meteora dpo-train \
-  --train data/dpo/train.jsonl \
-  --validation data/dpo/validation.jsonl \
-  --model path-or-hf-id \
-  --output-dir models/meteora-rationale-dpo \
-  --torch-dtype float16</code></pre>
+      <pre><code>python -m pip install "meteora-rag[sentence-transformers,hf]"</code></pre>
     </div>
   </div>
+  <p class="demo-note">For generated rationales, follow the <a href="https://pypi.org/project/meteora-rag/#quick-start-find-the-return-deadline">model-backed quick start</a>. It downloads a small language model and an embedding model, not the preference-tuned checkpoint from the paper. Verification is optional and must be configured separately. See the <a href="https://pypi.org/project/meteora-rag/#train-a-rationale-generator">training guide</a> to train your own rationale generator.</p>
 </section>
 
 <hr class="divider">
@@ -572,6 +613,29 @@ meteora dpo-train \
 </footer>
 
 <script>
+  const demoPassages = [
+    ['The agreement uses the term vendor to mean the company named on the order form.', false],
+    ['The vendor may transfer invoices to another company for payment processing.', false],
+    ['All notices must be sent to the addresses listed in the order form.', false],
+    ['Neither party may assign this contract without prior written consent.', true],
+    ['Either party may terminate this contract for material breach.', false]
+  ];
+  const demoK = document.getElementById('demo-k');
+  demoK.addEventListener('change', () => {
+    const shown = demoPassages.slice(0, Number(demoK.value));
+    const list = document.getElementById('demo-fixed');
+    list.replaceChildren(...shown.map(([passage, isAnswer]) => {
+      const item = document.createElement('li');
+      const target = isAnswer ? item.appendChild(document.createElement('mark')) : item;
+      target.textContent = passage;
+      return item;
+    }));
+    const included = shown.some(([, isAnswer]) => isAnswer);
+    document.getElementById('demo-context').textContent =
+      shown.length + (shown.length === 1 ? ' passage kept. ' : ' passages kept. ') +
+      (included ? 'The assignment clause is included.' : 'The assignment clause is missing.');
+  });
+
   document.querySelectorAll('.tab-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       const tab = btn.dataset.tab;
