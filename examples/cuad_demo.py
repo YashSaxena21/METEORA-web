@@ -5,6 +5,7 @@ pip install meteora-rag==0.1.0 numpy==2.3.5 onnxruntime==1.32.0 tokenizers==0.23
 python examples/cuad_demo.py > cuad-result.json
 
 First run downloads about 41 MB of public data/model files to .cuad-demo-cache.
+The CLI replays the recorded Qwen rationale; see cuad_scan.py to regenerate it.
 Source: The Atticus Project, CUAD v1 test split (CC BY 4.0).
 https://github.com/The-Atticus-Project/cuad
 Paper: https://arxiv.org/abs/2103.06268
@@ -26,12 +27,9 @@ from tokenizers import Tokenizer
 DATA_REV = "67faa0e6023b04fcaae6cc09497ab00e5d63a2a2"
 MODEL_REV = "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
 MODEL_REPO = "sentence-transformers/all-MiniLM-L6-v2"
-CASE_ID = "FreezeTagInc_20180411_8-K_EX-10.1_11139603_EX-10.1_Sponsorship Agreement__Anti-Assignment"
-QUERY = "Is consent or notice required to assign the agreement to a third party?"
-RATIONALE = (
-    "Look for limits on assigning or transferring the agreement, including prior "
-    "written consent, approval, notice, or exceptions."
-)
+CASE_ID = "OMINTO,INC_03_29_2004-EX-10-RESELLER AGREEMENT__Audit Rights"
+QUERY = "Can either party inspect its counterparty for compliance?"
+RATIONALE = "inspect for compliance, access to counterparty, access to counterparty's records, access to counterparty's systems, access to counterparty's records"
 WORDS_PER_PASSAGE = 100
 
 
@@ -124,6 +122,9 @@ def evaluate(text, qa, encoder):
         "case_id": CASE_ID,
         "dataset_revision": DATA_REV,
         "model_revision": MODEL_REV,
+        "rationale_model": "Qwen2.5-0.5B-Instruct (Q4_K_M GGUF)",
+        "rationale_model_revision": "9217f5db79a29953eb74d5343926648285ec7e67",
+        "rationale_server_build": "llama.cpp b13034",
         "query": QUERY,
         "rationale": RATIONALE,
         "words_per_passage": WORDS_PER_PASSAGE,
@@ -161,8 +162,11 @@ def main():
         f"{source}/tokenizer.json",
         "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037",
     )
+    from cuad_scan import CachedEncoder
+
     text, qa = load_case(data)
-    print(json.dumps(evaluate(text, qa, MiniLMEncoder(model, tokenizer)), indent=2))
+    encoder = CachedEncoder(MiniLMEncoder(model, tokenizer))
+    print(json.dumps(evaluate(text, qa, encoder), indent=2))
 
 
 if __name__ == "__main__":

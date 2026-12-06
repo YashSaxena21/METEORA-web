@@ -1,0 +1,534 @@
+{
+  "selection": "Selected for a clear fixed-budget contrast, not representative of CUAD performance.",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+  "revision": "9217f5db79a29953eb74d5343926648285ec7e67",
+  "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+  "gguf_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+  "runtime": "llama.cpp b13034",
+  "temperature": 0,
+  "seed": 42,
+  "eligible_cases": 56,
+  "selected_case": {
+    "case_id": "OMINTO,INC_03_29_2004-EX-10-RESELLER AGREEMENT__Audit Rights",
+    "category": "Audit Rights",
+    "candidate_count": 40,
+    "gold_passage": 35,
+    "fixed_rank_of_gold": 18,
+    "meteora_count": 1,
+    "meteora_hit": true
+  },
+  "generated_rationales": {
+    "Anti-Assignment": "must be given, must be informed, must be given notice, must be given consent, must be given notice of assignment",
+    "Change Of Control": "change in ownership, notice of change, termination rights, consent to change, notice of change, termination rights, consent to change",
+    "Audit Rights": "inspect for compliance, access to counterparty, access to counterparty's records, access to counterparty's systems, access to counterparty's records",
+    "Post-Termination Services": "must be provided, must be provided after, must be provided after the agreement ends",
+    "Termination For Convenience": "can terminate the agreement, can end the agreement, can terminate the agreement, can end the agreement, can terminate the agreement, can end the agreement",
+    "Source Code Escrow": "must be held in trust, must be held in confidence, must be held in strict confidence, must be held in trust, must be held in strict confidence"
+  },
+  "cases": [
+    {
+      "case_id": "CENTRACKINTERNATIONALINC_10_29_1999-EX-10.3-WEB SITE HOSTING AGREEMENT__Termination For Convenience",
+      "category": "Termination For Convenience",
+      "candidate_count": 23,
+      "gold_passage": 17,
+      "fixed_rank_of_gold": 1,
+      "meteora_count": 1,
+      "meteora_hit": true
+    },
+    {
+      "case_id": "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10.2_Promotion Agreement__Termination For Convenience",
+      "category": "Termination For Convenience",
+      "candidate_count": 268,
+      "gold_passage": 217,
+      "fixed_rank_of_gold": 3,
+      "meteora_count": 2,
+      "meteora_hit": true
+    },
+    {
+      "case_id": "TUNIUCORP_03_06_2014-EX-10-COOPERATION AGREEMENT__Termination For Convenience",
+      "category": "Termination For Convenience",
+      "candidate_count": 28,
+      "gold_passage": 12,
+      "fixed_rank_of_gold": 2,
+      "meteora_count": 1,
+      "meteora_hit": true
+    },
+    {
+      "case_id": "TUNIUCORP_03_06_2014-EX-10-COOPERATION AGREEMENT__Anti-Assignment",
+      "category": "Anti-Assignment",
+      "candidate_count": 28,
+      "gold_passage": 22,
+      "fixed_rank_of_gold": 1,
+      "meteora_count": 1,
+      "meteora_hit": false
+    },
+    {
+      "case_id": "CYBERIANOUTPOSTINC_07_09_1998-EX-10.13-PROMOTION AGREEMENT__Termination For Convenience",
+      "category": "Termination For Convenience",
+      "candidate_count": 35,
+      "gold_passage": 17,
+      "fixed_rank_of_gold": 1,
+      "meteora_count": 1,
+      "meteora_hit": true
+    },
+    {
+      "case_id": "CYBERIANOUTPOSTINC_07_09_1998-EX-10.13-PROMOTION AGREEMENT__Anti-Assignment",
+      "category": "Anti-Assignment",
+      "candidate_count": 35,
+      "gold_passage": 28,
+      "fixed_rank_of_gold": 1,
+      "meteora_count": 4,
+      "meteora_hit": false
+    },
+    {
+      "case_id": "CYBERIANOUTPOSTINC_07_09_1998-EX-10.13-PROMOTION AGREEMENT__Audit Rights",
+      "category": "Audit Rights",
+      "candidate_count": 35,
+      "gold_passage": 30,
+      "fixed_rank_of_gold": 1,
+      "meteora_count": 1,
+      "meteora_hit": true
+    },
+    {
+      "case_id": "FreezeTagInc_20180411_8-K_EX-10.1_11139603_EX-10.1_Sponsorship Agreement__Anti-Assignment",
+      "category": "Anti-Assignment",
+      "candidate_count": 42,
+      "gold_passage": 20,
+      "fixed_rank_of_gold": 1,
+      "meteora_count": 1,
+      "meteora_hit": true
+    },
+    {
+      "case_id": "WEBHELPCOMINC_03_22_2000-EX-10.8-HOSTING AGREEMENT__Anti-Assignment",
+      "category": "Anti-Assignment",
+      "candidate_count": 30,
+      "gold_passage": 29,
+      "fixed_rank_of_gold": 2,
+      "meteora_count": 1,
+      "meteora_hit": false
+    },
+    {
+      "case_id": "Columbia Laboratories, (Bermuda) Ltd. - AMEND NO. 2 TO MANUFACTURING AND SUPPLY AGREEMENT__Post-Termination Services",
+      "category": "Post-Termination Services",
+      "candidate_count": 72,
+      "gold_passage": 51,
+      "fixed_rank_of_gold": 9,
+      "meteora_count": 68,
+      "meteora_hit": true
+    },
+    {
+      "case_id": "ArconicRolledProductsCorp_20191217_10-12B_EX-2.7_11923804_EX-2.7_Trademark License Agreement__Anti-Assignment",
+      "category": "Anti-Assignment",
+      "candidate_count": 29,
+      "gold_passage": 27,
+      "fixed_rank_of_gold": 1,
+      "meteora_count": 24,
+      "meteora_hit": true
+    },
+    {
+      "case_id": "HarpoonTherapeuticsInc_20200312_10-K_EX-10.18_12051356_EX-10.18_Development Agreement__Termination For Convenience",
+      "category": "Termination For Convenience",
+      "candidate_count": 386,
+      "gold_passage": 330,
+      "fixed_rank_of_gold": 20,
+      "meteora_count": 2,
+      "meteora_hit": false
+    },
+    {
+      "case_id": "HarpoonTherapeuticsInc_20200312_10-K_EX-10.18_12051356_EX-10.18_Development Agreement__Audit Rights",
+      "category": "Audit Rights",
+      "candidate_count": 386,
+      "gold_passage": 192,
+      "fixed_rank_of_gold": 98,
+      "meteora_count": 1,
+      "meteora_hit": false
+    },
+    {
+      "case_id": "AIRSPANNETWORKSINC_04_11_2000-EX-10.5-Distributor Agreement__Anti-Assignment",
+      "category": "Anti-Assignment",
+      "candidate_count": 103,
+      "gold_passage": 95,
+      "fixed_rank_of_gold": 1,
+      "meteora_count": 1,
+      "meteora_hit": true
+    },
+    {
+      "case_id": "AIRSPANNETWORKSINC_04_11_2000-EX-10.5-Distributor Agreement__Audit Rights",
+      "category": "Audit Rights",
+      "candidate_count": 103,
+      "gold_passage": 24,
+      "fixed_rank_of_gold": 85,
+      "meteora_count": 3,
+      "meteora_hit": false
+    },
+    {
+      "case_id": "MphaseTechnologiesInc_20030911_10-K_EX-10.15_1560667_EX-10.15_Co-Branding Agreement__Termination For Convenience",
+      "category": "Termination For Convenience",
+      "candidate_count": 12,
+      "gold_passage": 7,
+      "fixed_rank_of_gold": 2,
+      "meteora_count": 10,
+      "meteora_hit": true
+    },
+    {
+      "case_id": "MphaseTechnologiesInc_20030911_10-K_EX-10.15_1560667_EX-10.15_Co-Branding Agreement__Anti-Assignment",
+      "category": "Anti-Assignment",
+      "candidate_count": 12,
+      "gold_passage": 8,
+      "fixed_rank_of_gold": 2,
+      "meteora_count": 11,
+      "meteora_hit": true
+    },
+    {
+      "case_id": "BABCOCK_WILCOXENTERPRISES,INC_08_04_2015-EX-10.17-INTELLECTUAL PROPERTY AGREEMENT between THE BABCOCK _ WILCOX COMPANY and BABCOCK _ WILCOX ENTERPRISES, INC.__Anti-Assignment",
+      "category": "Anti-Assignment",
+      "candidate_count": 166,
+      "gold_passage": 120,
+      "fixed_rank_of_gold": 3,
+      "meteora_count": 1,
+      "meteora_hit": false
+    },
+    {
+      "case_id": "VAPOTHERM, INC. - Manufacturing and Supply Agreement__Audit Rights",
+      "category": "Audit Rights",
+      "candidate_count": 119,
+      "gold_passage": 42,
+      "fixed_rank_of_gold": 7,
+      "meteora_count": 3,
+      "meteora_hit": true
+    },
+    {
+      "case_id": "SPOKHOLDINGS,INC_06_19_2020-EX-10.1-COOPERATION AGREEMENT__Anti-Assignment",
+      "category": "Anti-Assignment",
+      "candidate_count": 29,
+      "gold_passage": 18,
+      "fixed_rank_of_gold": 7,
+      "meteora_count": 1,
+      "meteora_hit": false
+    },
+    {
+      "case_id": "PhoenixNewMediaLtd_20110421_F-1_EX-10.17_6958322_EX-10.17_Content License Agreement__Anti-Assignment",
+      "category": "Anti-Assignment",
+      "candidate_count": 40,
+      "gold_passage": 33,
+      "fixed_rank_of_gold": 16,
+      "meteora_count": 2,
+      "meteora_hit": false
+    },
+    {
+      "case_id": "BerkshireHillsBancorpInc_20120809_10-Q_EX-10.16_7708169_EX-10.16_Endorsement Agreement__Anti-Assignment",
+      "category": "Anti-Assignment",
+      "candidate_count": 45,
+      "gold_passage": 35,
+      "fixed_rank_of_gold": 24,
+      "meteora_count": 1,
+      "meteora_hit": false
+    },
+    {
+      "case_id": "BerkshireHillsBancorpInc_20120809_10-Q_EX-10.16_7708169_EX-10.16_Endorsement Agreement__Post-Termination Services",
+      "category": "Post-Termination Services",
+      "candidate_count": 45,
+      "gold_passage": 24,
+      "fixed_rank_of_gold": 16,
+      "meteora_count": 1,
+      "meteora_hit": false
+    },
+    {
+      "case_id": "VALENCETECHNOLOGYINC_02_14_2003-EX-10-JOINT VENTURE CONTRACT__Anti-Assignment",
+      "category": "Anti-Assignment",
+      "candidate_count": 111,
+      "gold_passage": 104,
+      "fixed_rank_of_gold": 15,
+      "meteora_count": 1,
+      "meteora_hit": false
+    },
+    {
+      "case_id": "GpaqAcquisitionHoldingsInc_20200123_S-4A_EX-10.8_11951679_EX-10.8_Service Agreement__Audit Rights",
+      "category": "Audit Rights",
+      "candidate_count": 87,
+      "gold_passage": 44,
+      "fixed_rank_of_gold": 47,
+      "meteora_count": 1,
+      "meteora_hit": false
+    },
+    {
+      "case_id": "KENTUCKYUTILITIESCO_03_25_2003-EX-10.65-TRANSPORTATION AGREEMENT__Anti-Assignment",
+      "category": "Anti-Assignment",
+      "candidate_count": 26,
+      "gold_passage": 19,
+      "fixed_rank_of_gold": 1,
+      "meteora_count": 1,
+      "meteora_hit": false
+    },
+    {
+      "case_id": "HPILHOLDING_01_07_2015-EX-99.1-COOPERATION AGREEMENT__Termination For Convenience",
+      "category": "Termination For Convenience",
+      "candidate_count": 27,
+      "gold_passage": 24,
+      "fixed_rank_of_gold": 1,
+      "meteora_count": 1,
+      "meteora_hit": true
+    },
+    {
+      "case_id": "HPILHOLDING_01_07_2015-EX-99.1-COOPERATION AGREEMENT__Anti-Assignment",
+      "category": "Anti-Assignment",
+      "candidate_count": 27,
+      "gold_passage": 23,
+      "fixed_rank_of_gold": 6,
+      "meteora_count": 25,
+      "meteora_hit": true
+    },
+    {
+      "case_id": "FEDERATEDGOVERNMENTINCOMESECURITIESINC_04_28_2020-EX-99.SERV AGREE-SERVICES AGREEMENT_POWEROF__Anti-Assignment",
+      "category": "Anti-Assignment",
+      "candidate_count": 23,
+      "gold_passage": 14,
+      "fixed_rank_of_gold": 18,
+      "meteora_count": 1,
+      "meteora_hit": false
+    },
+    {
+      "case_id": "GridironBionutrientsInc_20171206_8-K_EX-10.1_10972555_EX-10.1_Endorsement Agreement__Anti-Assignment",
+      "category": "Anti-Assignment",
+      "candidate_count": 47,
+      "gold_passage": 7,
+      "fixed_rank_of_gold": 12,
+      "meteora_count": 1,
+      "meteora_hit": false
+    },
+    {
+      "case_id": "BIOPURECORP_06_30_1999-EX-10.13-AGENCY AGREEMENT__Change Of Control",
+      "category": "Change Of Control",
+      "candidate_count": 58,
+      "gold_passage": 42,
+      "fixed_rank_of_gold": 1,
+      "meteora_count": 3,
+      "meteora_hit": true
+    },
+    {
+      "case_id": "BIOPURECORP_06_30_1999-EX-10.13-AGENCY AGREEMENT__Anti-Assignment",
+      "category": "Anti-Assignment",
+      "candidate_count": 58,
+      "gold_passage": 48,
+      "fixed_rank_of_gold": 7,
+      "meteora_count": 1,
+      "meteora_hit": true
+    },
+    {
+      "case_id": "SoupmanInc_20150814_8-K_EX-10.1_9230148_EX-10.1_Franchise Agreement1__Post-Termination Services",
+      "category": "Post-Termination Services",
+      "candidate_count": 228,
+      "gold_passage": 152,
+      "fixed_rank_of_gold": 19,
+      "meteora_count": 1,
+      "meteora_hit": false
+    },
+    {
+      "case_id": "IntegrityMediaInc_20010329_10-K405_EX-10.17_2373875_EX-10.17_Co-Branding Agreement__Audit Rights",
+      "category": "Audit Rights",
+      "candidate_count": 36,
+      "gold_passage": 18,
+      "fixed_rank_of_gold": 11,
+      "meteora_count": 2,
+      "meteora_hit": false
+    },
+    {
+      "case_id": "OMINTO,INC_03_29_2004-EX-10-RESELLER AGREEMENT__Anti-Assignment",
+      "category": "Anti-Assignment",
+      "candidate_count": 40,
+      "gold_passage": 21,
+      "fixed_rank_of_gold": 3,
+      "meteora_count": 7,
+      "meteora_hit": false
+    },
+    {
+      "case_id": "OMINTO,INC_03_29_2004-EX-10-RESELLER AGREEMENT__Audit Rights",
+      "category": "Audit Rights",
+      "candidate_count": 40,
+      "gold_passage": 35,
+      "fixed_rank_of_gold": 18,
+      "meteora_count": 1,
+      "meteora_hit": true
+    },
+    {
+      "case_id": "GSITECHNOLOGYINC_11_16_2009-EX-10.2-INTELLECTUAL PROPERTY AGREEMENT between SONY ELECTRONICS INC. and GSI TECHNOLOGY, INC.__Audit Rights",
+      "category": "Audit Rights",
+      "candidate_count": 56,
+      "gold_passage": 20,
+      "fixed_rank_of_gold": 11,
+      "meteora_count": 1,
+      "meteora_hit": false
+    },
+    {
+      "case_id": "PAXMEDICA,INC_07_02_2020-EX-10.12-Master Service Agreement__Termination For Convenience",
+      "category": "Termination For Convenience",
+      "candidate_count": 27,
+      "gold_passage": 7,
+      "fixed_rank_of_gold": 1,
+      "meteora_count": 4,
+      "meteora_hit": true
+    },
+    {
+      "case_id": "PAXMEDICA,INC_07_02_2020-EX-10.12-Master Service Agreement__Post-Termination Services",
+      "category": "Post-Termination Services",
+      "candidate_count": 27,
+      "gold_passage": 17,
+      "fixed_rank_of_gold": 13,
+      "meteora_count": 1,
+      "meteora_hit": false
+    },
+    {
+      "case_id": "DRIVENDELIVERIES,INC_05_22_2020-EX-10.4-CONSULTING AGREEMENT__Termination For Convenience",
+      "category": "Termination For Convenience",
+      "candidate_count": 42,
+      "gold_passage": 27,
+      "fixed_rank_of_gold": 1,
+      "meteora_count": 1,
+      "meteora_hit": true
+    },
+    {
+      "case_id": "DRIVENDELIVERIES,INC_05_22_2020-EX-10.4-CONSULTING AGREEMENT__Anti-Assignment",
+      "category": "Anti-Assignment",
+      "candidate_count": 42,
+      "gold_passage": 37,
+      "fixed_rank_of_gold": 13,
+      "meteora_count": 1,
+      "meteora_hit": false
+    },
+    {
+      "case_id": "DRIVENDELIVERIES,INC_05_22_2020-EX-10.4-CONSULTING AGREEMENT__Post-Termination Services",
+      "category": "Post-Termination Services",
+      "candidate_count": 42,
+      "gold_passage": 16,
+      "fixed_rank_of_gold": 19,
+      "meteora_count": 8,
+      "meteora_hit": false
+    },
+    {
+      "case_id": "PANDIONTHERAPEUTICSHOLDCOLLC_05_22_2020-EX-10.17-CONSULTING AGREEMENT__Termination For Convenience",
+      "category": "Termination For Convenience",
+      "candidate_count": 36,
+      "gold_passage": 8,
+      "fixed_rank_of_gold": 5,
+      "meteora_count": 1,
+      "meteora_hit": false
+    },
+    {
+      "case_id": "BizzingoInc_20120322_8-K_EX-10.17_7504499_EX-10.17_Endorsement Agreement__Termination For Convenience",
+      "category": "Termination For Convenience",
+      "candidate_count": 37,
+      "gold_passage": 25,
+      "fixed_rank_of_gold": 1,
+      "meteora_count": 1,
+      "meteora_hit": true
+    },
+    {
+      "case_id": "PROFOUNDMEDICALCORP_08_29_2019-EX-4.5-SUPPLY AGREEMENT__Termination For Convenience",
+      "category": "Termination For Convenience",
+      "candidate_count": 102,
+      "gold_passage": 54,
+      "fixed_rank_of_gold": 8,
+      "meteora_count": 2,
+      "meteora_hit": false
+    },
+    {
+      "case_id": "SEASPINEHOLDINGSCORP_10_10_2018-EX-10.1-SUPPLY AGREEMENT__Anti-Assignment",
+      "category": "Anti-Assignment",
+      "candidate_count": 107,
+      "gold_passage": 99,
+      "fixed_rank_of_gold": 4,
+      "meteora_count": 1,
+      "meteora_hit": false
+    },
+    {
+      "case_id": "ICORECONNECTINC_10_13_2010-EX-7.1-Strategic Alliance Agreement__Post-Termination Services",
+      "category": "Post-Termination Services",
+      "candidate_count": 40,
+      "gold_passage": 15,
+      "fixed_rank_of_gold": 7,
+      "meteora_count": 1,
+      "meteora_hit": false
+    },
+    {
+      "case_id": "ICORECONNECTINC_10_13_2010-EX-7.1-Strategic Alliance Agreement__Audit Rights",
+      "category": "Audit Rights",
+      "candidate_count": 40,
+      "gold_passage": 6,
+      "fixed_rank_of_gold": 24,
+      "meteora_count": 36,
+      "meteora_hit": true
+    },
+    {
+      "case_id": "TEARDROPGOLFCO_10_23_1996-EX-10.12-ENDORSEMENT AGREEMENT__Audit Rights",
+      "category": "Audit Rights",
+      "candidate_count": 37,
+      "gold_passage": 21,
+      "fixed_rank_of_gold": 12,
+      "meteora_count": 2,
+      "meteora_hit": true
+    },
+    {
+      "case_id": "EbixInc_20010515_10-Q_EX-10.3_4049767_EX-10.3_Co-Branding Agreement__Termination For Convenience",
+      "category": "Termination For Convenience",
+      "candidate_count": 63,
+      "gold_passage": 50,
+      "fixed_rank_of_gold": 3,
+      "meteora_count": 4,
+      "meteora_hit": true
+    },
+    {
+      "case_id": "EMERALDHEALTHTHERAPEUTICSINC_06_10_2020-EX-4.5-CONSULTING AGREEMENT - DR. GAETANO MORELLO N.D. INC.__Anti-Assignment",
+      "category": "Anti-Assignment",
+      "candidate_count": 32,
+      "gold_passage": 17,
+      "fixed_rank_of_gold": 1,
+      "meteora_count": 1,
+      "meteora_hit": true
+    },
+    {
+      "case_id": "PcquoteComInc_19990721_S-1A_EX-10.11_6377149_EX-10.11_Co-Branding Agreement1__Anti-Assignment",
+      "category": "Anti-Assignment",
+      "candidate_count": 31,
+      "gold_passage": 23,
+      "fixed_rank_of_gold": 6,
+      "meteora_count": 2,
+      "meteora_hit": false
+    },
+    {
+      "case_id": "ALCOSTORESINC_12_14_2005-EX-10.26-AGENCY AGREEMENT__Audit Rights",
+      "category": "Audit Rights",
+      "candidate_count": 19,
+      "gold_passage": 14,
+      "fixed_rank_of_gold": 12,
+      "meteora_count": 2,
+      "meteora_hit": true
+    },
+    {
+      "case_id": "XinhuaSportsEntertainmentLtd_20070221_F-1_EX-99.4_645553_EX-99.4_Content License Agreement__Termination For Convenience",
+      "category": "Termination For Convenience",
+      "candidate_count": 25,
+      "gold_passage": 17,
+      "fixed_rank_of_gold": 2,
+      "meteora_count": 2,
+      "meteora_hit": true
+    },
+    {
+      "case_id": "MERITLIFEINSURANCECO_06_19_2020-EX-10.(XIV)-MASTER SERVICES AGREEMENT__Termination For Convenience",
+      "category": "Termination For Convenience",
+      "candidate_count": 34,
+      "gold_passage": 21,
+      "fixed_rank_of_gold": 5,
+      "meteora_count": 6,
+      "meteora_hit": true
+    },
+    {
+      "case_id": "MERITLIFEINSURANCECO_06_19_2020-EX-10.(XIV)-MASTER SERVICES AGREEMENT__Anti-Assignment",
+      "category": "Anti-Assignment",
+      "candidate_count": 34,
+      "gold_passage": 26,
+      "fixed_rank_of_gold": 1,
+      "meteora_count": 1,
+      "meteora_hit": false
+    }
+  ]
+}
