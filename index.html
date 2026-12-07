@@ -235,44 +235,44 @@
 
 <!-- DEMO -->
 <section id="demo">
-  <span class="section-label">Interactive example</span>
-  <h2>Which passages reach your generator?</h2>
-  <p class="section-lead">Compare direct query similarity with rationale-guided selection. Both methods receive the same five passages and use the same word-hashing encoder.</p>
-  <div class="demo-question">
-    <p><strong>Question:</strong> Can the vendor transfer the agreement to another company?</p>
-    <p><strong>Supplied rationale:</strong> Look for assignment clauses requiring prior written consent.</p>
-  </div>
-  <div class="demo-columns">
-    <div class="problem-card">
-      <h3>Fixed top-k</h3>
-      <label for="demo-k">Number of passages to keep</label>
-      <select id="demo-k">
-        <option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>
-      </select>
-      <p id="demo-context" class="demo-status" role="status">2 passages kept. The assignment clause is missing.</p>
-      <ol id="demo-fixed">
-        <li>The agreement uses the term vendor to mean the company named on the order form.</li>
-        <li>The vendor may transfer invoices to another company for payment processing.</li>
-      </ol>
+  <span class="section-label">Interactive demo</span>
+  <h2>What evidence reaches the answer model?</h2>
+  <p class="section-lead">Choose a contract scenario, then compare fixed top-k with METEORA on the same candidate passages. Change k or switch rationales on and off to see what each method keeps.</p>
+  <p id="demo-loading">The interactive comparison requires JavaScript. You can also <a href="#code">run the examples in Python</a>.</p>
+  <div id="demo-interactive" hidden>
+    <div class="demo-question demo-controls">
+      <label for="demo-example">Scenario</label><select id="demo-example"></select>
+      <p id="demo-question-text" class="demo-query"></p>
+      <fieldset aria-describedby="demo-rationale-help">
+        <legend>Supplied rationales</legend>
+        <p id="demo-rationale-help">Search instructions for METEORA, not answers. Keep at least one selected.</p>
+        <div id="demo-rationales"></div>
+      </fieldset>
     </div>
-    <div class="problem-card">
-      <h3>METEORA</h3>
-      <p class="demo-status">1 passage kept. The assignment clause is included.</p>
-      <ol><li><mark>Neither party may assign this contract without prior written consent.</mark></li></ol>
-      <p>The supplied rationale matched the assignment clause. METEORA selected it without a preset passage count.</p>
+    <div class="demo-columns">
+      <article class="problem-card">
+        <h3>Fixed top-k</h3>
+        <p>Rank passages by similarity to the question.</p>
+        <div class="demo-controls"><label for="demo-k">Passages to keep</label><select id="demo-k"></select></div>
+        <p id="demo-fixed-count" class="demo-status" role="status"></p>
+        <ol id="demo-fixed" class="demo-results"></ol>
+      </article>
+      <article class="problem-card">
+        <h3>METEORA</h3>
+        <p>Pair rationales with passages and apply an adaptive cutoff.</p>
+        <button type="button" id="demo-budget" class="demo-button">Match this count in top-k</button>
+        <p id="demo-picked-count" class="demo-status" role="status"></p>
+        <ol id="demo-picked" class="demo-results"></ol>
+      </article>
     </div>
+    <p id="demo-takeaway" class="demo-takeaway"></p>
+    <details class="demo-details">
+      <summary>Inspect all candidates and the METEORA trace</summary>
+      <p id="demo-trace"></p>
+      <ol id="demo-candidates" class="demo-results"></ol>
+    </details>
   </div>
-  <details class="demo-details">
-    <summary>Show all five candidate passages</summary>
-    <ol>
-      <li>Neither party may assign this contract without prior written consent.</li>
-      <li>The vendor may transfer invoices to another company for payment processing.</li>
-      <li>The agreement uses the term vendor to mean the company named on the order form.</li>
-      <li>All notices must be sent to the addresses listed in the order form.</li>
-      <li>Either party may terminate this contract for material breach.</li>
-    </ol>
-  </details>
-  <p class="demo-note">Synthetic example. The browser displays results from <code>meteora-rag==0.1.0</code>; changing k shows more of the same fixed ranking. The rationale was supplied by hand. No rationale model, verifier, or answer generator is used. This illustrates selection, not benchmark performance. <a href="#code">Reproduce in Python.</a></p>
+  <p class="demo-note">Synthetic examples. The browser switches between results computed with the published <code>meteora-rag==0.1.2</code> package. Both methods use the same word-hashing encoder. Rationales are supplied by hand; no language model, verifier, or answer generator runs here. These are examples, not benchmark results. <a href="#code">Reproduce in Python</a> · <a href="https://huggingface.co/yashsaxena21/meteora">Use the trained checkpoint</a>.</p>
 </section>
 
 <hr class="divider">
@@ -450,7 +450,7 @@
 <section id="code">
   <span class="section-label">Quick start</span>
   <h2>Run METEORA on your passages.</h2>
-  <p class="section-lead">Install from <a href="https://pypi.org/project/meteora-rag/">PyPI</a>, then reproduce the demo with no model downloads or API keys. METEORA takes existing retrieved passages as input and returns evidence for your own answer generator.</p>
+  <p class="section-lead">Install from <a href="https://pypi.org/project/meteora-rag/">PyPI</a>, then reproduce the assignment example with no model downloads or API keys. To regenerate all three scenarios, use the <a href="https://github.com/YashSaxena21/METEORA-web/blob/main/scripts/build_demo.py">demo source</a>. METEORA takes existing retrieved passages as input and returns evidence for your own answer generator.</p>
   <div class="code-tabs">
     <div class="code-tabs-header">
       <button type="button" class="tab-btn active" data-tab="install" aria-pressed="true" aria-controls="tab-install">Install</button>
@@ -463,7 +463,7 @@
         <button type="button" class="copy-btn" data-copy="tab-install">Copy</button>
       </div>
       <pre><code># Match the version used in the demo. Python imports use meteora_rag.
-python -m pip install meteora-rag==0.1.0</code></pre>
+python -m pip install meteora-rag==0.1.2</code></pre>
     </div>
     <div class="code-panel" id="tab-demo-python">
       <div class="code-header">
@@ -500,7 +500,7 @@ print("METEORA:", [ids[i] for i in trace.indices])</code></pre>
       <pre><code>python -m pip install "meteora-rag[sentence-transformers,hf]"</code></pre>
     </div>
   </div>
-  <p class="demo-note">For generated rationales, follow the <a href="https://pypi.org/project/meteora-rag/#quick-start-find-the-return-deadline">model-backed quick start</a>. It downloads a small language model and an embedding model, not the preference-tuned checkpoint from the paper. Verification is optional and must be configured separately. See the <a href="https://pypi.org/project/meteora-rag/#train-a-rationale-generator">training guide</a> to train your own rationale generator.</p>
+  <p class="demo-note">For generated rationales, follow the <a href="https://pypi.org/project/meteora-rag/#quick-start-find-the-return-deadline">model-backed quick start</a>. It downloads a small language model and an embedding model. For the released DPO-tuned rationale generator and its evidence-selection quickstart, visit the <a href="https://huggingface.co/yashsaxena21/meteora">Hugging Face model hub</a>. Verification is optional and must be configured separately. See the <a href="https://pypi.org/project/meteora-rag/#train-a-rationale-generator">training guide</a> to train your own rationale generator.</p>
 </section>
 
 <hr class="divider">
@@ -622,30 +622,9 @@ print("METEORA:", [ids[i] for i in trace.indices])</code></pre>
   </div>
 </footer>
 
+<script src="assets/demo-data.js" defer></script>
+<script src="assets/demo.js" defer></script>
 <script>
-  const demoPassages = [
-    ['The agreement uses the term vendor to mean the company named on the order form.', false],
-    ['The vendor may transfer invoices to another company for payment processing.', false],
-    ['All notices must be sent to the addresses listed in the order form.', false],
-    ['Neither party may assign this contract without prior written consent.', true],
-    ['Either party may terminate this contract for material breach.', false]
-  ];
-  const demoK = document.getElementById('demo-k');
-  demoK.addEventListener('change', () => {
-    const shown = demoPassages.slice(0, Number(demoK.value));
-    const list = document.getElementById('demo-fixed');
-    list.replaceChildren(...shown.map(([passage, isAnswer]) => {
-      const item = document.createElement('li');
-      const target = isAnswer ? item.appendChild(document.createElement('mark')) : item;
-      target.textContent = passage;
-      return item;
-    }));
-    const included = shown.some(([, isAnswer]) => isAnswer);
-    document.getElementById('demo-context').textContent =
-      shown.length + (shown.length === 1 ? ' passage kept. ' : ' passages kept. ') +
-      (included ? 'The assignment clause is included.' : 'The assignment clause is missing.');
-  });
-
   document.querySelectorAll('.tab-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       const tab = btn.dataset.tab;
