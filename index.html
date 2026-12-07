@@ -154,17 +154,48 @@
     }
 
     #demo a, #results a, #code a:not(.btn) { color: var(--accent); text-underline-offset: 0.16em; }
-    .demo-question { border: 1px solid var(--border-mid); background: var(--bg-1); border-radius: 6px; padding: 1rem 1.25rem; margin: 0 0 1rem; }
-    .demo-question p + p { margin-top: .4rem; }
-    .demo-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-    .demo-columns select { font: inherit; color: var(--text); background: var(--bg-2); border: 1px solid var(--border-mid); border-radius: 4px; margin-left: .5rem; padding: .1rem .3rem; }
-    .demo-columns .demo-status { margin-top: .75rem; }
-    .demo-columns ol, .demo-details ol { margin: .6rem 0 .8rem 1.4rem; }
-    .demo-columns li + li, .demo-details li + li { margin-top: .35rem; }
-    .demo-columns mark { background: #143a30; color: #adf5d1; padding: 0 .15em; }
-    .demo-details { margin-top: .9rem; }
-    .demo-details summary { cursor: pointer; }
-    #code .code-tabs-header { flex-wrap: wrap; }
+    #demo [hidden] { display:none !important; }
+    #demo .section-lead { max-width:65ch; }
+    .demo-lab { background:var(--bg-1); border:1px solid var(--border-mid); border-radius:12px; overflow:hidden; }
+    .demo-controls, .demo-method, .demo-lab-footer { padding:1rem 1.25rem; min-width:0; }
+    .demo-toolbar { display:flex; flex-wrap:wrap; align-items:center; gap:.65rem 1rem; }
+    .demo-toolbar label { display:inline-flex; align-items:center; gap:.5rem; font-size:.87rem; font-weight:600; }
+    #demo select, .demo-button { font:inherit; color:var(--text); background:var(--bg-2); border:1px solid var(--border-mid); border-radius:6px; padding:.35rem .55rem; max-width:100%; }
+    #demo .demo-button { font-size:.85rem; margin-left:auto; cursor:pointer; }
+    #demo .demo-button:disabled { opacity:.65; cursor:default; }
+    .demo-query { margin:.9rem 0 .65rem; font-size:1.18rem; font-weight:600; line-height:1.4; }
+    #demo fieldset { border:0; margin:0; padding:0; min-width:0; }
+    #demo legend { color:var(--text-2); font-size:.77rem; letter-spacing:.05em; text-transform:uppercase; font-weight:600; margin-bottom:.3rem; }
+    #demo-rationales { display:grid; gap:.32rem; font-size:.9rem; }
+    #demo-rationales label { display:flex; align-items:flex-start; gap:.5rem; }
+    #demo-rationales input { margin:.3rem 0 0; accent-color:var(--accent); flex:none; }
+    .demo-comparison { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); border-top:1px solid var(--border-mid); }
+    .demo-method + .demo-method { border-left:1px solid var(--border-mid); }
+    .demo-method h3 { font-size:1.14rem; line-height:1.3; margin:0 0 .25rem; }
+    .demo-method-description { min-height:2.8em; color:var(--text-2); font-size:.9rem; }
+    .demo-status { display:flex; flex-wrap:wrap; align-items:baseline; gap:.15rem .6rem; padding:.5rem .6rem; margin:.5rem 0 .65rem; border:1px solid var(--border-mid); border-radius:6px; background:var(--bg-2); font-size:.82rem; }
+    .demo-status strong { font-size:.94rem; }
+    .demo-status[data-coverage="full"] { border-color:#34735c; }
+    .demo-status[data-coverage="full"] span { color:#adf5d1; }
+    #demo .demo-results { list-style:none; padding:0; margin:0; }
+    .demo-results li { border-top:1px solid var(--border-mid); padding:.55rem 0 .32rem; }
+    .demo-results p { margin:.22rem 0 .12rem; font-size:.92rem; line-height:1.48; }
+    .demo-results small, .demo-id { color:var(--text-2); font-size:.78rem; }
+    .demo-gold { display:inline-block; margin-left:.5rem; padding:.03rem .42rem; color:#adf5d1; background:#143a30; border-radius:4px; font-size:.74rem; }
+    .demo-lab-footer { border-top:1px solid var(--border-mid); }
+    .demo-takeaway { margin:0; font-size:.91rem; }
+    .demo-details { margin:.6rem 0 0; font-size:.88rem; }
+    .demo-details summary { cursor:pointer; font-weight:600; }
+    #demo-trace { margin:.55rem 0; }
+    .demo-links { display:flex; flex-wrap:wrap; gap:.45rem 1rem; margin:.75rem 0 0; font-size:.87rem; }
+    .demo-button:focus-visible, #demo input:focus-visible, #demo summary:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+    @media (max-width:650px) {
+      .demo-comparison { grid-template-columns:minmax(0,1fr); }
+      .demo-method + .demo-method { border-left:0; border-top:1px solid var(--border-mid); }
+      .demo-method-description { min-height:0; }
+      .demo-controls, .demo-method, .demo-lab-footer { padding:.85rem .9rem; }
+      #demo .demo-button { margin-left:0; }
+    }
     #code .tab-btn:focus-visible, #code .copy-btn:focus-visible, #demo select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     @media (max-width: 650px) {
       footer { flex-direction: column; align-items: flex-start; gap: 1rem; }
@@ -173,7 +204,6 @@
     .dataset-table-scroll { max-width: 100%; overflow-x: auto; }
     .dataset-table-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .demo-note { color: var(--text-2); font-size: .9rem; margin-top: 1rem; }
-    @media (max-width: 650px) { .demo-columns { grid-template-columns: minmax(0, 1fr); } }
 </style>
 </head>
 <body>
@@ -236,43 +266,46 @@
 <!-- DEMO -->
 <section id="demo">
   <span class="section-label">Interactive demo</span>
-  <h2>What evidence reaches the answer model?</h2>
-  <p class="section-lead">Choose a contract scenario, then compare fixed top-k with METEORA on the same candidate passages. Change k or switch rationales on and off to see what each method keeps.</p>
+  <h2>Which passages would you send to the answer model?</h2>
+  <p class="section-lead">Compare fixed top-k and METEORA on the same passages using the same word-hashing encoder. In <strong>Notice and exception</strong>, turn off a rationale to see which evidence is lost. The rationales are prewritten; the selections come from <code>meteora-rag</code>, with no verifier or answer model.</p>
   <p id="demo-loading">The interactive comparison requires JavaScript. You can also <a href="#code">run the examples in Python</a>.</p>
-  <div id="demo-interactive" hidden>
-    <div class="demo-question demo-controls">
-      <label for="demo-example">Scenario</label><select id="demo-example"></select>
+  <div id="demo-interactive" class="demo-lab" hidden>
+    <div class="demo-controls">
+      <div class="demo-toolbar">
+        <label for="demo-example">Case <select id="demo-example"></select></label>
+        <label for="demo-k">Fixed top-k <select id="demo-k"></select></label>
+        <button type="button" id="demo-budget" class="demo-button">Match METEORA’s passage count</button>
+      </div>
       <p id="demo-question-text" class="demo-query"></p>
-      <fieldset aria-describedby="demo-rationale-help">
-        <legend>Supplied rationales</legend>
-        <p id="demo-rationale-help">Search instructions for METEORA, not answers. Keep at least one selected.</p>
+      <fieldset>
+        <legend>Rationales used by METEORA</legend>
         <div id="demo-rationales"></div>
       </fieldset>
     </div>
-    <div class="demo-columns">
-      <article class="problem-card">
+    <div class="demo-comparison">
+      <article class="demo-method">
         <h3>Fixed top-k</h3>
-        <p>Rank passages by similarity to the question.</p>
-        <div class="demo-controls"><label for="demo-k">Passages to keep</label><select id="demo-k"></select></div>
+        <p class="demo-method-description">Keeps the top <em>k</em> passages by similarity to the question.</p>
         <p id="demo-fixed-count" class="demo-status" role="status"></p>
         <ol id="demo-fixed" class="demo-results"></ol>
       </article>
-      <article class="problem-card">
+      <article class="demo-method">
         <h3>METEORA</h3>
-        <p>Pair rationales with passages and apply an adaptive cutoff.</p>
-        <button type="button" id="demo-budget" class="demo-button">Match this count in top-k</button>
+        <p class="demo-method-description">Pairs rationales with passages and applies an adaptive cutoff.</p>
         <p id="demo-picked-count" class="demo-status" role="status"></p>
         <ol id="demo-picked" class="demo-results"></ol>
       </article>
     </div>
-    <p id="demo-takeaway" class="demo-takeaway"></p>
-    <details class="demo-details">
-      <summary>Inspect all candidates and the METEORA trace</summary>
-      <p id="demo-trace"></p>
-      <ol id="demo-candidates" class="demo-results"></ol>
-    </details>
+    <div class="demo-lab-footer">
+      <p id="demo-takeaway" class="demo-takeaway"></p>
+      <details class="demo-details">
+        <summary>See all candidates and the selection trace</summary>
+        <p id="demo-trace"></p>
+        <ol id="demo-candidates" class="demo-results"></ol>
+      </details>
+    </div>
   </div>
-  <p class="demo-note">Synthetic examples. The browser switches between results computed with the published <code>meteora-rag==0.1.2</code> package. Both methods use the same word-hashing encoder. Rationales are supplied by hand; no language model, verifier, or answer generator runs here. These are examples, not benchmark results. <a href="#code">Reproduce in Python</a> · <a href="https://huggingface.co/yashsaxena21/meteora">Use the trained checkpoint</a>.</p>
+  <div class="demo-links"><a href="#code">Run in Python</a><a href="https://huggingface.co/yashsaxena21/meteora">Download the trained checkpoint</a></div>
 </section>
 
 <hr class="divider">
@@ -623,7 +656,7 @@ print("METEORA:", [ids[i] for i in trace.indices])</code></pre>
 </footer>
 
 <script src="assets/demo-data.js" defer></script>
-<script src="assets/demo.js" defer></script>
+<script src="assets/demo.js?v=2" defer></script>
 <script>
   document.querySelectorAll('.tab-btn').forEach(btn => {
     btn.addEventListener('click', () => {

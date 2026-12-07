@@ -27,11 +27,17 @@
     if (detail) item.append(node('small', detail));
     return item;
   };
-  const active = () => Array.from(rationaleBox.querySelectorAll('input:checked'), input => Number(input.value));
+  const active = () => scenario.rationales.length === 1 ? [0] :
+    Array.from(rationaleBox.querySelectorAll('input:checked'), input => Number(input.value));
   const count = (target, selected) => {
     const matched = selected.filter(isGold).length;
-    el(target).textContent = selected.length + (selected.length === 1 ? ' passage selected' : ' passages selected') +
-      (scenario.evidence.length ? ' · ' + matched + ' of ' + scenario.evidence.length + ' supporting passages found' : ' · No supporting passage exists in this set');
+    const summary = el(target);
+    const available = scenario.evidence.length;
+    summary.dataset.coverage = available && matched === available ? 'full' : 'partial';
+    summary.replaceChildren(
+      node('strong', selected.length + (selected.length === 1 ? ' passage kept' : ' passages kept')),
+      node('span', available ? matched + '/' + available + ' supporting passages' : 'No supporting evidence in the candidate set')
+    );
   };
   const update = () => {
     const keys = active();
@@ -49,7 +55,7 @@
     el('demo-budget').disabled = !result.selected.length || result.selected.length === Number(k.value);
     el('demo-budget').dataset.count = String(result.selected.length);
     const matches = result.matches.map(match => 'Rationale ' + (match.rationale + 1) + ' → passage ' + (match.passage + 1));
-    el('demo-trace').textContent = matches.join(' · ') +
+    el('demo-trace').textContent = 'Pairing: ' + matches.join(' · ') +
       (result.pooled.length ? '. Adaptive cutoff kept ' + result.pooled.map(i => 'passage ' + (i + 1)).join(', ') + '.' : '.');
   };
   const load = () => {
@@ -59,12 +65,12 @@
     k.replaceChildren(...scenario.passages.map((_, i) => option(i + 1, i + 1)));
     k.value = String(scenario.k);
     rationaleBox.replaceChildren(...scenario.rationales.map((text, i) => {
+      if (scenario.rationales.length === 1) return node('p', text);
       const label = document.createElement('label');
       const input = document.createElement('input');
       input.type = 'checkbox';
       input.value = i;
       input.checked = true;
-      input.disabled = scenario.rationales.length === 1;
       label.append(input, node('span', (i + 1) + '. ' + text));
       return label;
     }));
